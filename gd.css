@@ -1,0 +1,865 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap');
+
+/* ตั้งค่าพื้นฐานเฉพาะหน้า Grinch */
+.grinch-page, .grinch-page *, .grinch-page *::before, .grinch-page *::after {
+    box-sizing: border-box;
+}
+.grinch-page {
+    width: 100%;
+    max-width: 1033px;
+    margin: 0 auto;
+    background: #fff;
+    color: #000000;
+    font-family: 'Prompt', Tahoma, sans-serif;
+    line-height: 1.5;
+    overflow: hidden;
+}
+.grinch-page img { display: block; max-width: 100%; }
+.grinch-page p, .grinch-page h1, .grinch-page h2 { margin: 0; }
+/* Header */
+.gd-header, .gd-brand, .gd-tools, .gd-language {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+}
+.gd-header { padding: 10px 25px; justify-content: space-between; }
+.gd-header .bi {
+    color: #000000;
+}
+.gd-logo { width: 112px; height: auto; }
+.gd-tools { justify-content: flex-end; font-size: 14px; }
+.gd-search { width: 340px; max-width: 34vw; border: 1px solid #999; border-radius: 24px; padding: 5px 18px; font: inherit; background: #fff; -webkit-appearance: none; }
+.gd-help, .gd-language { margin-left: 22px; white-space: nowrap; }
+.gd-language svg { margin-right: 4px; }
+/* ส่วนพื้นหลังเขียว */
+.gd-hero, .gd-footer { background: #03452f; background: linear-gradient(135deg,#08613f 0%,#03452f 55%,#012118 100%); color: #fff; }
+.gd-hero { padding: 30px 25px 40px; }
+.gd-banner {
+    width: 100%;
+    height: 0;
+    padding-top: 47%;
+    box-sizing: content-box;
+
+    background-image: url("https://i.postimg.cc/1XvsWC6y/image.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+
+    border-radius: 18px;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    overflow: hidden;
+}
+.gd-intro { position: relative; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 36px; }
+.gd-intro::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: url('https://i.postimg.cc/fTXpQD5X/IMG-8052.png') center / 100% auto no-repeat; opacity: .04; pointer-events: none; }
+.gd-story, .gd-gifts { position: relative; min-width: 0; }
+.gd-story { width: 63%; }
+.gd-story h1 { 
+    color: #dcff59; 
+    font-size: 47px; 
+    font-weight: 800; 
+    text-align: center; 
+    letter-spacing: 1.6px; 
+    line-height: 1.25; 
+    margin: 0 0 12px; 
+}
+.gd-story p { 
+    font-size: 17px; 
+    font-weight: 400; 
+    line-height: 1.4; 
+    text-indent: 2em;
+    margin: 0 0 12px; 
+    text-align: justify; 
+    letter-spacing: 1px; 
+    overflow-wrap: break-word; 
+    word-wrap: break-word; 
+}
+.gd-story p:last-child { margin-bottom: 0; }
+.gd-gifts { width: 37%; padding-left: 32px; }
+.gd-gifts img { width: 100%; height: auto; }
+/* ขั้นตอน */
+.gd-instructions { position: relative; padding: 30px 25px 45px; background: #fff; }
+/* ซ่อน radio ด้วย clip แต่ยังเลือกด้วย keyboard ได้ */
+.gd-radio { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.gd-tabs { display: -webkit-flex; display: flex; margin-bottom: 39px; }
+.gd-tab { position: relative; display: -webkit-flex; display: flex; -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: center; align-items: center; justify-content: flex-start; width: 25%; min-width: 0; text-align: center; color: #111; font-size: 26px; line-height: 1.35; font-weight: 700; cursor: pointer; padding: 0 12px; -webkit-tap-highlight-color: transparent; }
+/* ลูกศรระหว่างขั้นตอน */
+.gd-arrow {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+
+    top: 40px;
+    right: 0;
+
+    -webkit-transform: translate(50%, -50%);
+    transform: translate(50%, -50%);
+
+    color: #111111;
+    pointer-events: none;
+}
+.gd-icon { display: block; width: 112px; max-width: 100%; height: 80px; background-size: 200% 100%; background-position: left center; background-repeat: no-repeat; margin: 0 auto 9px; }
+.gd-register { background-image: url('https://i.postimg.cc/PqzsHy5T/2.png'); }
+.gd-pickup { background-image: url('https://i.postimg.cc/q7XVrwvp/1.png'); }
+.gd-deliver { background-image: url('https://i.postimg.cc/XvcSWLYW/4.png'); }
+.gd-reward { background-image: url('https://i.postimg.cc/vmLFyhZY/3.png'); }
+/* ขั้นที่ถูกเลือกจะเปลี่ยนสีแดง */
+#gd-step-1:checked ~ .gd-tabs label[for="gd-step-1"],
+#gd-step-2:checked ~ .gd-tabs label[for="gd-step-2"],
+#gd-step-3:checked ~ .gd-tabs label[for="gd-step-3"],
+#gd-step-4:checked ~ .gd-tabs label[for="gd-step-4"] { color: #b5271d; }
+#gd-step-1:checked ~ .gd-tabs label[for="gd-step-1"] .gd-icon,
+#gd-step-2:checked ~ .gd-tabs label[for="gd-step-2"] .gd-icon,
+#gd-step-3:checked ~ .gd-tabs label[for="gd-step-3"] .gd-icon,
+#gd-step-4:checked ~ .gd-tabs label[for="gd-step-4"] .gd-icon { background-position: right center; }
+#gd-step-1:focus ~ .gd-tabs label[for="gd-step-1"],
+#gd-step-2:focus ~ .gd-tabs label[for="gd-step-2"],
+#gd-step-3:focus ~ .gd-tabs label[for="gd-step-3"],
+#gd-step-4:focus ~ .gd-tabs label[for="gd-step-4"] {outline: none;}
+/* กล่องเขียวและสามเหลี่ยมชี้ขึ้นใต้ขั้นที่เลือก */
+.gd-panel { display: none; position: relative; width: 72%; max-width: 100%; background: #e8f7b9; color: #111; padding: 24px 30px 20px; border-radius: 20px; font-size: 17px; min-height: 140px; }
+.gd-panel::before { content: ''; position: absolute; bottom: 100%; width: 0; height: 0; border-left: 18px solid transparent; border-right: 18px solid transparent; border-bottom: 28px solid #e8f7b9; transform: translateX(-50%); }
+.gd-panel-1::before { left: 17.3611%; }
+.gd-panel-2::before { left: 52.0833%; }
+.gd-panel-3, .gd-panel-4 { margin-left: auto; }
+.gd-panel-3::before { left: 47.9167%; }
+.gd-panel-4::before { left: 82.6389%; }
+#gd-step-1:checked ~ .gd-panels .gd-panel-1,
+#gd-step-2:checked ~ .gd-panels .gd-panel-2,
+#gd-step-3:checked ~ .gd-panels .gd-panel-3,
+#gd-step-4:checked ~ .gd-panels .gd-panel-4 { display: block; }
+.gd-panel h2 { color: #b5271d; font-size: 22px; margin-bottom: 8px; }
+.gd-row { display: -webkit-flex; display: flex; -webkit-align-items: flex-start; align-items: flex-start; margin-bottom: 18px; }
+.gd-row > div { min-width: 0; -webkit-flex: 1; flex: 1; padding-top: 5px; line-height: 1.4; }
+.gd-number { display: block; -webkit-flex: 0 0 37px; flex: 0 0 37px; height: 37px; line-height: 37px; border-radius: 50%; text-align: center; background: #b5271d; color: #fff; font-size: 23px; font-weight: 700; margin-right: 13px; }
+
+/* ปุ่มลงทะเบียน / ไปส่งของ */
+.grinch-page .gd-tag {
+    display: inline-block;
+    background: #b5271d;
+    color: #ffffff !important;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.grinch-page .gd-tag:link,
+.grinch-page .gd-tag:visited,
+.grinch-page .gd-tag:active {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.grinch-page .gd-tag:hover {
+    background: #8f1c15;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.gd-equipment { display: -webkit-flex; display: flex; justify-content: space-between; -webkit-justify-content: space-between; margin-left: 50px; }
+.gd-equipment-box {
+    position: relative;
+    box-sizing: border-box;
+    width: 29.5%;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+/* กำหนดสัดส่วนกล่อง 1:1 */
+.gd-equipment-box::before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+}
+
+/* จัดรูปภาพให้อยู่กึ่งกลาง */
+.gd-equipment-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+.gd-equipment2 { display: -webkit-flex; display: flex; justify-content: space-around; -webkit-justify-content: space-around;}
+
+/* ป้ายคำเตือน */
+.gd-warning {
+    display: inline-block;
+    padding: 2px 12px;
+    margin-left: 4px;
+    border-radius: 999px;
+
+    background: #b5271d;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    vertical-align: baseline;
+}
+
+/* ไอคอนคำเตือน Bootstrap */
+.gd-warning svg {
+    display: inline-block;
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 2px;
+    vertical-align: -0.15em;
+}
+
+/* Footer */
+.gd-footer { padding: 22px 20px 22px; text-align: center; color: #dcff59; font-weight: 700; }
+.gd-period { display: -webkit-inline-flex; display: inline-flex; -webkit-align-items: center; align-items: center; }
+.gd-calendar {
+    width: 48px;
+    height: 48px;
+    color: #dcff59;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+    display: block;
+    margin-right: 10px;
+}
+.gd-period span { background: #dcff59; color: #111; font-size: 23px; border-radius: 999px; padding: 5px 10px; }
+.gd-footer p { font-size: 23px; margin: 13px 0 0; }
+
+
+/* =========================
+   NPC POPUP
+   ========================= */
+
+/* ปุ่มเปิด Popup */
+.gd-npc-open {
+    cursor: pointer;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* ซ่อน Checkbox */
+.gd-npc-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    opacity: 0;
+}
+
+/* พื้นที่ Popup เต็มหน้าจอ */
+.gd-npc-overlay {
+    display: none;
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 99999;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    -webkit-justify-content: center;
+    justify-content: center;
+}
+
+/* เปิด Popup เมื่อ Checkbox ถูกเลือก */
+.gd-npc-toggle:checked + .gd-npc-overlay {
+    display: -webkit-flex;
+    display: flex;
+}
+
+/* พื้นหลังสีดำโปร่งใส */
+.gd-npc-backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    background: rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+    z-index: 0;
+}
+
+/* กล่อง Popup สีเขียว */
+.gd-npc-modal {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+
+    width: 100%;
+    max-width: 960px;
+    max-height: 86vh;
+
+    padding: 40px 45px;
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #08613f 0%,
+        #03452f 55%,
+        #022d20 100%
+    );
+
+    font-family: "Prompt", sans-serif;
+    color: #ffffff;
+
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    flex-direction: column;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* หัวข้อที่อยู่ NPC */
+.gd-npc-title {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 1px;
+
+    color: #dcff59;
+    margin-bottom: 25px;
+}
+
+/* ไอคอน Bootstrap */
+.gd-npc-title svg {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* พื้นที่เลื่อนรายชื่อ NPC */
+.gd-npc-scroll {
+    min-height: 0;
+    max-height: 65vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 8px;
+
+    -webkit-flex: 0 1 auto;
+    flex: 0 1 auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #709f68 #023323;
+}
+
+/* ตกแต่ง Scrollbar */
+.gd-npc-scroll::-webkit-scrollbar {
+    width: 7px;
+}
+
+.gd-npc-scroll::-webkit-scrollbar-track {
+    background: #023323;
+    border-radius: 999px;
+}
+
+.gd-npc-scroll::-webkit-scrollbar-thumb {
+    background: #709f68;
+    border-radius: 999px;
+}
+
+.gd-npc-scroll::-webkit-scrollbar-thumb:hover {
+    background: #dcff59;
+}
+
+/* จัดเรียงการ์ด NPC */
+.gd-npc-grid {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+
+    -webkit-align-items: stretch;
+    align-items: stretch;
+}
+
+/* 5 คอลัมน์บนคอมพิวเตอร์ */
+.gd-npc-slot {
+    box-sizing: border-box;
+    width: 20%;
+    padding: 10px;
+
+    display: -webkit-flex;
+    display: flex;
+}
+
+/* การ์ด NPC */
+.gd-npc-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 10px 10px;
+
+    background: #191b1a;
+    border-radius: 14px;
+    text-align: center;
+
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    flex-direction: column;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* กรอบรูป NPC วงกลม */
+.gd-npc-avatar {
+    position: relative;
+    width: 100%;
+    max-width: 120px;
+    margin: 0 auto 12px;
+
+    background: #101a21;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+/* รักษาสัดส่วน 1:1 สำหรับ Safari เก่า */
+.gd-npc-avatar::before {
+    content: "";
+    display: block;
+    padding-top: 100%;
+}
+
+/* รูป NPC */
+.gd-npc-avatar img {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* ชื่อ NPC */
+.gd-npc-name {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+/* รายละเอียด NPC */
+.gd-npc-desc {
+    color: #cccccc;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+/* ปุ่มส่งของ */
+.grinch-page .gd-npc-send {
+    display: inline-block;
+    margin-top: auto;
+    padding: 3px 18px;
+
+    background: #dcff59;
+    color: #111111 !important;
+
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+
+    transition: background 0.2s ease;
+}
+
+.grinch-page .gd-npc-send:link,
+.grinch-page .gd-npc-send:visited,
+.grinch-page .gd-npc-send:active {
+    color: #111111 !important;
+    text-decoration: none !important;
+}
+
+.grinch-page .gd-npc-send:hover {
+    background: #ffffff;
+    color: #111111 !important;
+    text-decoration: none !important;
+}
+
+
+
+/* =========================
+   Tablet / iPad
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .gd-header { padding: 12px 20px; }
+    .gd-menu { width: 32px; margin-right: 16px; }
+    .gd-logo { width: 98px; }
+    .gd-help, .gd-language { margin-left: 12px; }
+
+    .gd-hero { padding: 18px 20px 28px; }
+    .gd-intro { margin-top: 28px; }
+    .gd-story h1 { font-size: 36px; }
+    .gd-story p { font-size: 15px; }
+    .gd-gifts { padding-left: 20px; }
+
+    .gd-instructions { padding: 24px 20px 35px; }
+    .gd-tab { font-size: 21px; }
+    .gd-icon { width: 96px; height: 69px; }
+
+    /* ลูกศร SVG */
+    .gd-arrow {
+        width: 28px;
+        height: 28px;
+        top: 34.5px;
+    }
+
+    .gd-panel { width: 84%; padding: 20px; font-size: 15px; }
+
+    .gd-panel-1::before { left: 14.881%; }
+    .gd-panel-2::before { left: 44.643%; }
+    .gd-panel-3::before { left: 55.357%; }
+    .gd-panel-4::before { left: 85.119%; }
+
+    /* NPC Popup */
+
+    .gd-npc-overlay {
+        padding: 20px;
+    }
+
+    .gd-npc-modal {
+        padding: 30px;
+        border-radius: 18px;
+    }
+
+    .gd-npc-title {
+        font-size: 32px;
+        margin-bottom: 18px;
+    }
+
+    .gd-npc-title svg {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* NPC 3 คอลัมน์ */
+    .gd-npc-slot {
+        width: 33.3333%;
+        padding: 9px;
+    }
+
+    .gd-npc-avatar {
+        max-width: 115px;
+    }
+
+    .gd-npc-name {
+        font-size: 16px;
+    }
+
+    .gd-npc-desc {
+        font-size: 12px;
+    }
+
+    /* Footer */
+
+    .gd-footer {
+        padding: 20px;
+    }
+
+    .gd-calendar {
+        width: 42px;
+        height: 42px;
+        margin-right: 10px;
+    }
+
+    .gd-period span {
+        font-size: 21px;
+        padding: 5px 10px;
+    }
+
+    .gd-footer p {
+        font-size: 21px;
+        margin: 12px 0 0;
+    }
+
+}
+
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .gd-header { padding: 10px 14px; }
+    .gd-menu { width: 25px; margin-right: 12px; }
+    .gd-logo { width: 84px; }
+    .gd-tools { font-size: 12px; }
+    .gd-search, .gd-help { display: none; }
+    .gd-language { margin-left: 8px; }
+
+    .gd-hero { padding: 12px 14px 25px; }
+    .gd-banner { border-radius: 10px; }
+    .gd-intro { display: block; margin-top: 20px; }
+
+    .gd-story { width: 100%; }
+    .gd-story h1 { font-size: 30px; letter-spacing: -.5px; }
+    .gd-story p { font-size: 14px; line-height: 1.65; text-align: left; }
+
+    .gd-gifts {
+        width: 56%;
+        max-width: 210px;
+        padding: 0;
+        margin: 18px auto 0;
+    }
+
+    .gd-instructions { padding: 20px 12px 25px; }
+    .gd-tabs { margin-bottom: 28px; }
+    .gd-tab { font-size: 13px; padding: 0 3px; }
+    .gd-icon { width: 64px; height: 46px; margin-bottom: 5px; }
+
+    /* ซ่อนลูกศร SVG บนมือถือ */
+    .gd-arrow {
+        display: none;
+    }
+
+    .gd-panel {
+        width: 100%;
+        padding: 16px 13px;
+        font-size: 14px;
+        border-radius: 15px;
+    }
+
+    .gd-panel::before {
+        border-left-width: 12px;
+        border-right-width: 12px;
+        border-bottom-width: 20px;
+    }
+
+    .gd-panel-1::before { left: 12.5%; }
+    .gd-panel-2::before { left: 37.5%; }
+    .gd-panel-3::before { left: 62.5%; }
+    .gd-panel-4::before { left: 87.5%; }
+
+    .gd-row { margin-bottom: 12px; }
+
+    .gd-number {
+        -webkit-flex-basis: 27px;
+        flex-basis: 27px;
+        height: 27px;
+        line-height: 27px;
+        font-size: 16px;
+        margin-right: 8px;
+    }
+
+    .gd-row > div { padding-top: 2px; }
+
+    .gd-equipment { margin-left: 0; }
+    .gd-equipment-box { width: 31%; border-radius: 12px; }
+
+    .gd-warning {
+    font-size: 12px;
+    padding: 2px 8px;
+    margin-left: 0;
+    max-width: 100%;
+    white-space: normal;
+}
+
+    /* NPC Popup */
+
+    .gd-npc-overlay {
+        padding: 12px;
+    }
+
+    .gd-npc-modal {
+        padding: 20px 14px;
+        border-radius: 16px;
+        max-height: 85vh;
+    }
+
+    .gd-npc-title {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+
+    .gd-npc-title svg {
+        width: 27px;
+        height: 27px;
+        margin-right: 8px;
+    }
+
+    .gd-npc-scroll {
+        padding-right: 4px;
+    }
+
+    /* NPC 2 คอลัมน์ */
+    .gd-npc-slot {
+        width: 50%;
+        padding: 6px;
+    }
+
+    .gd-npc-card {
+        padding: 10px 7px;
+        border-radius: 12px;
+    }
+
+    .gd-npc-avatar {
+        max-width: 100px;
+        margin-bottom: 8px;
+    }
+
+    .gd-npc-name {
+        font-size: 14px;
+    }
+
+    .gd-npc-desc {
+        font-size: 11px;
+        margin-bottom: 8px;
+    }
+
+    .grinch-page .gd-npc-send {
+        font-size: 12px;
+        padding: 3px 14px;
+    }
+
+    /* Footer */
+
+    .gd-footer {
+        padding: 18px 12px;
+    }
+
+    .gd-calendar {
+        width: 32px;
+        height: 32px;
+        margin-right: 8px;
+    }
+
+    .gd-period span {
+        font-size: 16px;
+        padding: 5px 10px;
+    }
+
+    .gd-footer p {
+        font-size: 18px;
+        margin: 10px 0 0;
+    }
+
+}
+
+
+/* =========================
+   Small Mobile
+   ========================= */
+
+@media (max-width: 360px) {
+
+    .gd-tab { font-size: 12px; }
+    .gd-icon { width: 52px; height: 38px; }
+    .gd-story h1 { font-size: 25px; }
+
+    /* NPC Popup */
+
+    .gd-npc-overlay {
+        padding: 8px;
+    }
+
+    .gd-npc-modal {
+        padding: 16px 10px;
+    }
+
+    .gd-npc-title {
+        font-size: 22px;
+    }
+
+    .gd-npc-title svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .gd-npc-slot {
+        padding: 5px;
+    }
+
+    .gd-npc-avatar {
+        max-width: 85px;
+    }
+
+    .gd-npc-name {
+        font-size: 13px;
+    }
+
+    .gd-npc-desc {
+        font-size: 10px;
+    }
+
+    /* Footer */
+
+    .gd-footer {
+        padding: 16px 10px;
+    }
+
+    .gd-calendar {
+        width: 28px;
+        height: 28px;
+        margin-right: 6px;
+    }
+
+    .gd-period span {
+        font-size: 14px;
+        padding: 4px 8px;
+    }
+
+    .gd-footer p {
+        font-size: 16px;
+        margin: 8px 0 0;
+    }
+
+}
