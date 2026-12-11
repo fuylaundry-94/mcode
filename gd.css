@@ -51,7 +51,7 @@
     overflow: hidden;
 }
 .gd-intro { position: relative; display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; margin-top: 36px; }
-.gd-intro::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: url('https://i.postimg.cc/fTXpQD5X/IMG-8052.png') center / 100% auto no-repeat; opacity: .04; pointer-events: none; }
+.gd-intro::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: url('https://cdn.imgchest.com/files/c102d9a24093.png') center / 100% auto no-repeat; opacity: .04; pointer-events: none; }
 .gd-story, .gd-gifts { position: relative; min-width: 0; }
 .gd-story { width: 63%; }
 .gd-story h1 { 
