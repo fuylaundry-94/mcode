@@ -1,0 +1,830 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
+
+/* =========================
+   ตั้งค่าพื้นฐาน
+   ========================= */
+
+.gct-phone,
+.gct-phone *,
+.gct-phone *::before,
+.gct-phone *::after {
+    box-sizing: border-box;
+}
+
+.gct-phone {
+    width: 100%;
+    max-width: 465px;
+    height: 890px;
+    margin: 0 auto;
+
+    background: #ffffff;
+    color: #111111;
+    border-radius: 40px;
+    overflow: hidden;
+
+    font-family: 'Prompt', Tahoma, sans-serif;
+    line-height: 1.4;
+
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    flex-direction: column;
+}
+
+.gct-phone svg {
+    display: block;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* =========================
+   Status Bar
+   ========================= */
+
+.gct-statusbar {
+    position: relative;
+    min-height: 48px;
+    padding: 10px 40px 0;
+
+    background: #eeeeee;
+    color: #000000;
+
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* เวลาโทรศัพท์ */
+
+.gct-time {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* Dynamic Island */
+
+.gct-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+
+    width: 128px;
+    height: 34px;
+
+    background: #000000;
+    border-radius: 999px;
+}
+
+/* ไอคอนสถานะ */
+
+.gct-status-icons {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    padding-top: 2px;
+}
+
+.gct-status-icons svg {
+    width: 21px;
+    height: 21px;
+    margin-left: 5px;
+}
+
+.gct-status-icons .gct-battery {
+    width: 29px;
+    height: 23px;
+}
+
+/* =========================
+   Header ห้องแชต
+   ========================= */
+
+.gct-header {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    padding: 7px 25px 18px;
+
+    background: #eeeeee;
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* ลูกศรย้อนกลับ */
+
+.gct-back {
+    width: 16px;
+    height: 20px;
+    margin-right: 14px;
+    color: #111111;
+}
+
+/* =========================
+   รูปโปรไฟล์
+   ========================= */
+
+.gct-avatar {
+    background-color: #dce7e7;
+
+    background-image: var(--gct-photo, none);
+    background-position: var(--gct-position, center);
+    background-size: var(--gct-size, cover);
+    background-repeat: no-repeat;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+/* รูปด้านบน */
+
+.gct-avatar-main {
+    width: 55px;
+    height: 55px;
+    margin-right: 15px;
+}
+
+/* รูปข้างข้อความ */
+
+.gct-avatar-small {
+    width: 46px;
+    height: 46px;
+    margin-right: 9px;
+    margin-bottom: 21px;
+}
+
+/* ชื่อผู้สนทนา */
+
+.gct-profile {
+    -webkit-flex: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.gct-name {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #111111;
+    word-wrap: break-word;
+}
+
+.gct-online {
+    font-size: 15px;
+    font-weight: 400;
+    color: #808080;
+}
+
+/* โทรศัพท์และเมนู */
+
+.gct-header-icons {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    color: #808080;
+    margin-left: 10px;
+}
+
+.gct-header-icons svg {
+    width: 26px;
+    height: 26px;
+}
+
+.gct-header-icons svg + svg {
+    margin-left: 24px;
+}
+
+/* พื้นที่สนทนา */
+.gct-chat {
+    background: #ffffff;
+    padding: 17px 25px 30px;
+
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+
+    scrollbar-width: thin;
+    scrollbar-color: #cccccc transparent;
+}
+
+/* ตกแต่ง Scrollbar */
+.gct-chat::-webkit-scrollbar {
+    width: 5px;
+}
+
+.gct-chat::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.gct-chat::-webkit-scrollbar-thumb {
+    background: #cccccc;
+    border-radius: 999px;
+}
+
+.gct-chat::-webkit-scrollbar-thumb:hover {
+    background: #aaaaaa;
+}
+
+/* ป้าย Today */
+
+.gct-date {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gct-date span {
+    display: inline-block;
+    background: #eeeeee;
+    color: #808080;
+
+    border-radius: 999px;
+    padding: 3px 19px;
+
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* =========================
+   ข้อความฝั่ง The Grinch
+   ========================= */
+
+.gct-incoming {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+
+    margin-bottom: 5px;
+}
+
+/* กลุ่มข้อความ */
+
+.gct-message-group {
+    max-width: 283px;
+    min-width: 0;
+
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    flex-direction: column;
+
+    -webkit-align-items: flex-start;
+    align-items: flex-start;
+
+    -webkit-flex: 0 1 auto;
+    flex: 0 1 auto;
+}
+
+/* ชื่อผู้ส่งเหนือข้อความ */
+
+.gct-sender {
+    color: #808080;
+    font-size: 11px;
+    font-weight: 500;
+
+    padding-left: 15px;
+    margin-bottom: 2px;
+}
+
+/* กล่องข้อความสีเทา */
+
+.gct-bubble {
+    max-width: 100%;
+
+    background: #eeeeee;
+    color: #111111;
+
+    border-radius: 28px;
+    padding: 13px 20px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.gct-bubble + .gct-bubble {
+    margin-top: 8px;
+}
+
+/* เวลาส่งข้อความ */
+
+.gct-message-time {
+    color: #808080;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.4;
+
+    margin-top: 7px;
+    padding: 0 15px;
+}
+
+/* =========================
+   ข้อความฝั่งผู้เล่น
+   ========================= */
+
+.gct-outgoing {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-flex-direction: column;
+    flex-direction: column;
+
+    -webkit-align-items: flex-end;
+    align-items: flex-end;
+
+    padding-right: 13px;
+    margin-bottom: 27px;
+}
+
+/* กล่องข้อความสีเขียว */
+.gct-reply {
+    box-sizing: border-box;
+    max-width: 283px;
+    min-width: 76px;
+
+    background: #e8f7b9;
+    color: #111111;
+
+    border-radius: 28px;
+    padding: 13px 20px;
+
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.35;
+    text-align: left;
+
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.gct-outgoing .gct-message-time {
+    padding-right: 3px;
+}
+
+/* ข้อความสุดท้าย */
+
+.gct-last-message {
+    margin-bottom: 0;
+}
+
+/* =========================
+   ลิงก์ในข้อความ
+   ========================= */
+
+.gct-phone a.gct-link,
+.gct-phone a.gct-link:link,
+.gct-phone a.gct-link:visited,
+.gct-phone a.gct-link:hover,
+.gct-phone a.gct-link:active {
+    color: #5276e5 !important;
+    text-decoration: underline !important;
+
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+
+    cursor: pointer;
+}
+
+/* =========================
+   Footer ห้องแชต
+   ========================= */
+
+.gct-footer {
+    background: #eeeeee;
+    padding: 20px 25px 12px;
+
+    -webkit-flex-shrink: 0;
+    flex-shrink: 0;
+}
+
+.gct-compose {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    -webkit-justify-content: space-between;
+    justify-content: space-between;
+}
+
+/* เครื่องหมายบวก */
+
+.gct-add {
+    width: 27px;
+    height: 27px;
+    color: #808080;
+
+    margin-right: 20px;
+}
+
+/* กล่องพิมพ์ข้อความ */
+
+.gct-input-box {
+    display: -webkit-flex;
+    display: flex;
+
+    -webkit-align-items: center;
+    align-items: center;
+
+    -webkit-flex: 1;
+    flex: 1;
+    min-width: 0;
+
+    min-height: 53px;
+    padding: 10px 14px;
+
+    background: #ffffff;
+    border-radius: 999px;
+}
+
+/* ช่องพิมพ์ข้อความจริง */
+
+.gct-phone .gct-input {
+    display: block;
+
+    -webkit-flex: 1;
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    box-shadow: none;
+
+    background: transparent;
+    color: #111111;
+
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    border-radius: 0;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Placeholder */
+
+.gct-input::-webkit-input-placeholder {
+    color: #bcbcbc;
+    opacity: 1;
+}
+
+.gct-input::placeholder {
+    color: #bcbcbc;
+    opacity: 1;
+}
+
+/* ไมโครโฟน */
+
+.gct-mic {
+    width: 19px;
+    height: 23px;
+    color: #bcbcbc;
+    margin-left: 6px;
+}
+
+/* กล้อง */
+
+.gct-camera {
+    width: 27px;
+    height: 27px;
+    color: #808080;
+    margin-left: 22px;
+}
+
+/* Home Indicator */
+
+.gct-homebar {
+    width: 44%;
+    max-width: 200px;
+    height: 9px;
+
+    background: #151515;
+    border-radius: 999px;
+
+    margin: 22px auto 0;
+}
+
+/* =========================
+   Mobile
+   ========================= */
+
+@media (max-width: 420px) {
+
+    .gct-phone {
+        height: 780px;
+        border-radius: 32px;
+    }
+
+    .gct-statusbar {
+        min-height: 44px;
+        padding: 10px 28px 0;
+    }
+
+    .gct-time {
+        font-size: 16px;
+    }
+
+    .gct-island {
+        width: 110px;
+        height: 29px;
+        top: 11px;
+    }
+
+    .gct-status-icons svg {
+        width: 18px;
+        height: 18px;
+        margin-left: 4px;
+    }
+
+    .gct-status-icons .gct-battery {
+        width: 25px;
+        height: 20px;
+    }
+
+    .gct-header {
+        padding: 7px 18px 15px;
+    }
+
+    .gct-back {
+        width: 14px;
+        height: 18px;
+        margin-right: 10px;
+    }
+
+    .gct-avatar-main {
+        width: 47px;
+        height: 47px;
+        margin-right: 11px;
+    }
+
+    .gct-name {
+        font-size: 22px;
+    }
+
+    .gct-online {
+        font-size: 13px;
+    }
+
+    .gct-header-icons svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .gct-header-icons svg + svg {
+        margin-left: 13px;
+    }
+
+    .gct-chat {
+        padding: 16px 18px 25px;
+    }
+
+    .gct-date {
+        margin-bottom: 17px;
+    }
+
+    .gct-date span {
+        font-size: 13px;
+        padding: 3px 17px;
+    }
+
+    .gct-avatar-small {
+        width: 39px;
+        height: 39px;
+        margin-right: 8px;
+        margin-bottom: 20px;
+    }
+
+    .gct-message-group {
+        max-width: 250px;
+    }
+
+    .gct-sender {
+        font-size: 10px;
+        padding-left: 13px;
+    }
+
+    .gct-bubble {
+        border-radius: 23px;
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+
+    .gct-message-time {
+        font-size: 10px;
+        padding: 0 13px;
+    }
+
+    .gct-outgoing {
+        padding-right: 8px;
+        margin-bottom: 24px;
+    }
+
+    .gct-reply {
+        max-width: 250px;
+        min-width: 66px;
+        border-radius: 23px;
+        padding: 11px 16px;
+        font-size: 14px;
+    }
+
+    .gct-footer {
+        padding: 16px 18px 12px;
+    }
+
+    .gct-add {
+        width: 23px;
+        height: 23px;
+        margin-right: 13px;
+    }
+
+    .gct-input-box {
+        min-height: 47px;
+        padding: 8px 12px;
+    }
+
+    .gct-phone .gct-input {
+        font-size: 16px;
+    }
+
+    .gct-mic {
+        width: 17px;
+        height: 20px;
+    }
+
+    .gct-camera {
+        width: 23px;
+        height: 23px;
+        margin-left: 15px;
+    }
+
+    .gct-homebar {
+        height: 8px;
+        margin-top: 18px;
+    }
+
+}
+
+/* =========================
+   Small Mobile
+   ========================= */
+
+@media (max-width: 360px) {
+
+    .gct-phone {
+        height: 710px;
+        border-radius: 28px;
+    }
+
+    .gct-statusbar {
+        padding: 9px 23px 0;
+        min-height: 40px;
+    }
+
+    .gct-time {
+        font-size: 14px;
+    }
+
+    .gct-island {
+        width: 90px;
+        height: 26px;
+        top: 10px;
+    }
+
+    .gct-status-icons svg {
+        width: 15px;
+        height: 15px;
+        margin-left: 3px;
+    }
+
+    .gct-status-icons .gct-battery {
+        width: 21px;
+        height: 17px;
+    }
+
+    .gct-header {
+        padding: 6px 14px 13px;
+    }
+
+    .gct-avatar-main {
+        width: 42px;
+        height: 42px;
+        margin-right: 9px;
+    }
+
+    .gct-name {
+        font-size: 19px;
+    }
+
+    .gct-online {
+        font-size: 12px;
+    }
+
+    .gct-header-icons svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .gct-header-icons svg + svg {
+        margin-left: 9px;
+    }
+
+    .gct-chat {
+        padding: 14px 13px 22px;
+    }
+
+    .gct-avatar-small {
+        width: 33px;
+        height: 33px;
+        margin-right: 7px;
+    }
+
+    .gct-message-group {
+        max-width: 215px;
+    }
+
+    .gct-bubble {
+        font-size: 13px;
+        border-radius: 20px;
+        padding: 10px 13px;
+    }
+
+    .gct-reply {
+        max-width: 215px;
+        border-radius: 20px;
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .gct-footer {
+        padding: 14px 14px 10px;
+    }
+
+    .gct-add {
+        width: 20px;
+        height: 20px;
+        margin-right: 10px;
+    }
+
+    .gct-camera {
+        width: 21px;
+        height: 21px;
+        margin-left: 10px;
+    }
+
+    .gct-input-box {
+        min-height: 42px;
+    }
+
+    .gct-homebar {
+        height: 7px;
+        margin-top: 16px;
+    }
+
+}
